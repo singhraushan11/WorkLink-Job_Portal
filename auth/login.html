@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Job Portal</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Linking Auth Dedicated CSS -->
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+
+    <div class="auth-page">
+        <!-- Branding side panel -->
+        <div class="auth-brand-panel">
+            <div class="auth-brand-content">
+                <h1>Find Your <span class="accent-text">Dream Job</span></h1>
+                <p>Over 500,000+ active jobs across India. Login to continue your search.</p>
+            </div>
+        </div>
+
+        <div class="auth-wrapper">
+        <div class="auth-container">
+            <!-- Logo Section (FIXED LINK) -->
+            <div class="auth-logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-magnifying-glass-briefcase"></i>
+                    <span>Work<span class="accent-text">Link</span></span>
+                </a>
+            </div>
+
+            <h2>Login to Continue</h2>
+            <p class="subtitle">Access thousands of jobs in one place</p>
+
+            <!-- Google Sign-In -->
+            <button type="button" class="btn btn-google w-full">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                Continue with Google
+            </button>
+
+            <div class="divider"><span>or sign in with</span></div>
+
+            <!-- Email / Mobile Toggle Tabs -->
+            <div class="login-tabs">
+                <button type="button" class="tab-btn active" data-tab="email-tab">Email</button>
+                <button type="button" class="tab-btn" data-tab="mobile-tab">Mobile Number</button>
+            </div>
+
+            <!-- Login Form -->
+            <form class="auth-form">
+                <div class="input-group tab-content" id="email-tab">
+                    <label>Email Address</label>
+                    <div class="input-field">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" placeholder="name@example.com">
+                    </div>
+                </div>
+
+                <div class="input-group tab-content" id="mobile-tab" style="display: none;">
+                    <label>Mobile Number</label>
+                    <div class="input-field otp-field-group">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                        <input type="tel" placeholder="9876543210" pattern="[0-9]{10}">
+                        <button type="button" class="btn-send-otp">Send OTP</button>
+                    </div>
+                </div>
+
+                <div class="input-group" id="password-group">
+                    <label>Password</label>
+                    <div class="input-field">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <div class="input-group tab-content" id="otp-group" style="display: none;">
+                    <label>Enter OTP</label>
+                    <div class="input-field">
+                        <i class="fa-solid fa-key"></i>
+                        <input type="text" placeholder="6-digit OTP" pattern="[0-9]{6}" maxlength="6">
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" class="forgot-pass">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full">Log in</button>
+            </form>
+
+            <!-- Switch to Register Link -->
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="../auth/register.html">Register</a></p>
+            </div>
+
+            <script>
+                const tabBtns = document.querySelectorAll('.tab-btn');
+                const passwordGroup = document.getElementById('password-group');
+                const otpGroup = document.getElementById('otp-group');
+
+                tabBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        tabBtns.forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+
+                        document.querySelectorAll('.tab-content').forEach(tc => tc.style.display = 'none');
+                        const target = document.getElementById(btn.dataset.tab);
+                        target.style.display = 'block';
+
+                        const isMobile = btn.dataset.tab === 'mobile-tab';
+
+                        // mobile number -> OTP login, email -> password login
+                        passwordGroup.style.display = isMobile ? 'none' : 'block';
+                        otpGroup.style.display = isMobile ? 'block' : 'none';
+
+                        // toggle required so hidden fields don't block submit
+                        document.querySelector('#email-tab input').required = !isMobile;
+                        document.querySelector('#mobile-tab input').required = isMobile;
+                        passwordGroup.querySelector('input').required = !isMobile;
+                        otpGroup.querySelector('input').required = isMobile;
+                    });
+                });
+
+                // Send OTP button
+                document.querySelector('.btn-send-otp').addEventListener('click', () => {
+                    const mobileInput = document.querySelector('#mobile-tab input');
+                    if (mobileInput.value.length === 10) {
+                        alert('OTP sent to ' + mobileInput.value);
+                    } else {
+                        alert('Please enter a valid 10-digit mobile number');
+                    }
+                });
+            </script>
+        </div>
+    </div>
+    </div>
+
+</body>
+</html>

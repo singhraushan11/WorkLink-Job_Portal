@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a New Job - Job Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Linking Main Design -->
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding-bottom: 20px;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        /* Top Header Navigation */
+        .top-navbar {
+            background: #ffffff;
+            padding: 15px 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .top-navbar .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-navbar .logo a {
+            text-decoration: none;
+            color: #0f172a;
+            font-size: 22px;
+            font-weight: 850;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-navbar .logo i {
+            color: #2563eb;
+            font-size: 24px;
+        }
+
+        .top-navbar .accent-text {
+            color: #2563eb;
+        }
+
+        .btn-home {
+            text-decoration: none;
+            padding: 8px 18px;
+            border: 2px solid #2563eb;
+            color: #2563eb;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .btn-home:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-top: 30px;
+            color: #ffffff;
+        }
+
+        .welcome-text h1 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-text p {
+            font-size: 15px;
+            color: #93c5fd;
+            margin: 0;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        /* Screen Size Container */
+        .form-wrapper {
+            max-width: 1100px;
+            width: 92%;
+            margin: 25px auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #0f172a;
+        }
+
+        .form-subtitle {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            outline: none;
+            font-size: 15px;
+            background-color: #f8fafc;
+            box-sizing: border-box;
+        }
+
+        .form-control:focus {
+            border-color: #2563eb;
+            background-color: #fff;
+        }
+
+        /* Grid for 2 & 3 columns layout */
+        .row-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .row-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .btn-submit {
+            background-color: #f97316;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #ea580c;
+        }
+
+        @media (max-width: 768px) {
+
+            .row-grid-2,
+            .row-grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .form-wrapper {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION WITH HOME BUTTON -->
+    <header class="top-navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="../index.html">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Work<span class="accent-text">Link</span></span>
+                </a>
+            </div>
+            <a href="../index.html" class="btn-home">Home</a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="welcome-text">
+            <h1>Recruiter Dashboard</h1>
+            <p>Welcome! Let's build your dream team today.</p>
+        </div>
+
+        <section class="form-wrapper">
+            <h2 class="form-title">
+                <i class="fa-solid fa-plus-circle text-blue-600 mr-2" aria-hidden="true"></i>
+                Post a New Requirement
+            </h2>
+            <p class="form-subtitle">Fill out the details below to find the best talent for your organization.</p>
+
+            <form id="jobPostForm">
+
+                <!-- Row 1: Job Title & Company Name -->
+                <div class="row-grid-2">
+                    <div class="form-group">
+                        <label for="jobTitle">Job Title</label>
+                        <input type="text" id="jobTitle" class="form-control" placeholder="e.g. Senior Python Developer"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="companyName">Company Name</label>
+                        <input type="text" id="companyName" class="form-control"
+                            placeholder="e.g. Tech Services Pvt Ltd" required>
+                    </div>
+                </div>
+
+                <!-- Row 2: Location, Type & Category -->
+                <div class="row-grid-3">
+                    <div class="form-group">
+                        <label for="jobLocation">Job Location</label>
+                        <input type="text" id="jobLocation" class="form-control" placeholder="e.g. Bengaluru, Remote"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobType">Job Type</label>
+                        <select id="jobType" class="form-control" required>
+                            <option value="" disabled selected>Select Job Type</option>
+                            <option value="fresher">Fresher</option>
+                            <option value="experienced">Experienced</option>
+                            <option value="remote">Remote / WFH</option>
+                            <option value="part-time">Part-Time / Internship</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" class="form-control" required>
+                            <option value="" disabled selected>Select Category</option>
+                            <option value="software-it">Software & IT</option>
+                            <option value="marketing">Marketing & Sales</option>
+                            <option value="finance">Finance</option>
+                            <option value="engineering">Engineering</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="design">Design & Creative</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 3: Experience & Salary -->
+                <div class="row-grid-2">
+                    <div class="form-group">
+                        <label for="experience">Experience Required</label>
+                        <input type="text" id="experience" class="form-control" placeholder="e.g. Freshers, 1-3 Years"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="salary">Salary Range</label>
+                        <input type="text" id="salary" class="form-control"
+                            placeholder="e.g. ₹25,000 / month, ₹6 - ₹9 LPA" required>
+                    </div>
+                </div>
+
+                <!-- Row 4: Full Job Description -->
+                <div class="form-group">
+                    <label for="description">Job Description & Key Skills</label>
+                    <textarea id="description" class="form-control" rows="4"
+                        placeholder="Mention responsibilities, required technical skills (Python, SQL, HTML, etc.) and perks..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-submit w-full" style="padding: 14px;">Publish Active Job</button>
+            </form>
+        </section>
+
+        <div class="footer-note">
+            <p><i class="fa-solid fa-shield-halved"></i> All job postings comply with our community standard guidelines.
+            </p>
+        </div>
+
+    </main>
+
+    <script>
+        document.getElementById('jobPostForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Job Posting Created Successfully! It is now live on WorkLink.');
+            this.reset();
+        });
+    </script>
+</body>
+
+</html>

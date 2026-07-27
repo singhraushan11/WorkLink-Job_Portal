@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - WorkLink</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Link -->
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .contact-wrapper {
+            padding: 50px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .contact-info-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-icon {
+            width: 45px;
+            height: 45px;
+            background-color: #eff6ff;
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .contact-form-card {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+            background-color: #f8fafc;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            background-color: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-briefcase"></i>
+                <a href="../index.html" style="text-decoration: none; color: inherit;">
+                    <span>Work<span class="accent-text">Link</span></span>
+                </a>
+            </div>
+            <a href="../index.html" class="btn btn-outline" style="text-decoration: none;">Back to Home</a>
+        </div>
+    </header>
+
+    <!-- CONTACT SECTION -->
+    <main class="container contact-wrapper">
+        <div style="text-align: center;">
+            <h1 class="section-title" style="font-size: 32px; margin-bottom: 8px;">Contact & Help Support</h1>
+            <p style="color: var(--text-muted);">Have questions or need assistance? We're here to help!</p>
+        </div>
+
+        <div class="contact-grid">
+
+            <!-- Left Side: Contact Information -->
+            <div class="contact-info-card">
+                <h3 style="margin-bottom: 25px; font-size: 20px;">Get in Touch</h3>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-headset"></i></div>
+                    <div>
+                        <h4 style="font-size: 15px;">24/7 Help Desk</h4>
+                        <p style="color: var(--text-muted); font-size: 13px;">Support for Job Seekers & Employers</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div>
+                        <h4 style="font-size: 15px;">Email Support</h4>
+                        <p style="color: var(--text-muted); font-size: 13px;">support@worklink.com</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div>
+                        <h4 style="font-size: 15px;">Phone Number</h4>
+                        <p style="color: var(--text-muted); font-size: 13px;">+91 98765 43210</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <h4 style="font-size: 15px;">Office Address</h4>
+                        <p style="color: var(--text-muted); font-size: 13px;">Tech Park, Muzaffarpur, Bihar, India</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Contact / Help Form -->
+            <div class="contact-form-card">
+                <h3 style="margin-bottom: 20px; font-size: 20px;">Send Us a Message</h3>
+
+                <form id="contactForm"
+                    onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent successfully.');">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" class="form-control" placeholder="Enter your full name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="name@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject / Topic</label>
+                        <select id="subject" class="form-control" required>
+                            <option value="" disabled selected>Select Support Category</option>
+                            <option value="job-search">Job Search Issue</option>
+                            <option value="employer">Job Posting / Recruiter Inquiry</option>
+                            <option value="account">Account & Login Help</option>
+                            <option value="feedback">General Feedback / Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message / Query</label>
+                        <textarea id="message" class="form-control" rows="4" placeholder="How can we help you?"
+                            required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full" style="padding: 12px;">Send Message</button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer-copyright">
+        <div class="container footer-content">
+            <p>&copy; 2026 WorkLink. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="../pages/privacy.html">Privacy Policy</a>
+                <a href="../pages/terms.html">Terms of Service</a>
+                <a href="../pages/contact.html">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs Listing - WorkLink</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-briefcase"></i>
+                <a href="../index.html" style="text-decoration:none; color:inherit;">
+                    <span>Work<span class="accent-text">Link</span></span>
+                </a>
+            </div>
+            <div class="auth-buttons">
+                <a href="../index.html" class="btn btn-outline">Home</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="jobs container" style="padding-top: 30px;">
+        <div class="section-header">
+            <h2 class="section-title" id="filter-heading">Showing All Jobs</h2>
+        </div>
+        
+        <!-- Cards Container -->
+        <div class="grid grid-3" id="jobs-container"></div>
+    </section>
+
+    <!-- JS Files -->
+    <script src="../js/data.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const filterParam = urlParams.get('filter');
+            const categoryParam = urlParams.get('category');
+
+            let filteredJobs = jobsDatabase;
+            let titleText = "Showing All Jobs";
+
+            // Filtering Logic
+            if (filterParam && filterParam !== 'all') {
+                filteredJobs = jobsDatabase.filter(job => 
+                    job.type === filterParam || 
+                    job.domain === filterParam || 
+                    job.workType === filterParam
+                );
+                titleText = `Showing: ${filterParam.toUpperCase()} Jobs`;
+            } else if (categoryParam && categoryParam !== 'all') {
+                filteredJobs = jobsDatabase.filter(job => job.category === categoryParam);
+                titleText = `Category: ${categoryParam.toUpperCase()} Jobs`;
+            }
+
+            document.getElementById('filter-heading').innerText = titleText;
+
+            // Render Job Cards
+            const container = document.getElementById('jobs-container');
+            
+            if (filteredJobs.length === 0) {
+                container.innerHTML = `<h3 style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">No jobs found matching this category.</h3>`;
+                return;
+            }
+
+            container.innerHTML = filteredJobs.map(job => `
+                <div class="job-card hover-lift">
+                    <div class="card-options"><i class="fa-solid fa-ellipsis-vertical"></i></div>
+                    <div class="company-info">
+                        <div class="company-logo ${job.logoClass}">${job.logoText}</div>
+                        <div>
+                            <h3>${job.title}</h3>
+                            <p>${job.company}, ${job.location}</p>
+                        </div>
+                    </div>
+                    <div class="job-details">
+                        <p><i class="fa-solid fa-wallet"></i> ${job.salary}</p>
+                        <p><i class="fa-solid fa-briefcase"></i> Experience: ${job.experience}</p>
+                    </div>
+                    <button class="btn btn-secondary w-full apply-btn">Apply Now</button>
+                </div>
+            `).join('');
+        });
+    </script>
+</body>
+</html>

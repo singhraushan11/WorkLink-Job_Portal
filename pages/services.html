@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Services - WorkLink</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Existing Main CSS File -->
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .services-header {
+            text-align: center;
+            padding: 50px 0 20px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .service-box {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .service-icon {
+            font-size: 32px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 20px 0;
+            padding: 0;
+        }
+
+        .feature-list li {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-list li i {
+            color: #16a34a;
+            /* Green checkmark */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-briefcase"></i>
+                <a href="../index.html" style="text-decoration: none; color: inherit;">
+                    <span>Work<span class="accent-text">Link</span></span>
+                </a>
+            </div>
+            <a href="../index.html" class="btn btn-outline" style="text-decoration: none;">Back to Home</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <div class="services-header">
+            <h1 class="section-title" style="font-size: 32px;">Boost Your Career with WorkLink</h1>
+            <p style="color: var(--text-muted);">Get expert assistance for interviews and professional career roadmaps.
+            </p>
+        </div>
+
+        <div class="services-grid">
+
+            <!-- 1. INTERVIEW PREPARATION SECTION -->
+            <div class="service-box hover-lift" id="interview-prep">
+                <div class="service-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <h2>Interview Preparation</h2>
+                <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">
+                    Crack your dream company interviews with expert tips, common questions, and mock tests.
+                </p>
+
+                <ul class="feature-list">
+                    <li><i class="fa-solid fa-circle-check"></i> Top 50 HR & Technical Interview Questions</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Python & Web Dev Mock Tests</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Company-Specific Round Insights</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Body Language & Communication Tips</li>
+                </ul>
+
+                <button class="btn btn-primary w-full" onclick="alert('Interview prep module coming soon!')">
+                    Start Preparation
+                </button>
+            </div>
+
+            <!-- 2. CAREER GUIDANCE SECTION -->
+            <div class="service-box hover-lift" id="career-guidance">
+                <div class="service-icon">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+                <h2>Career Guidance</h2>
+                <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">
+                    Confused about your next career step? Get 1-on-1 expert roadmap & skill assessment.
+                </p>
+
+                <ul class="feature-list">
+                    <li><i class="fa-solid fa-circle-check"></i> Personalized Skill Assessment</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Resume Building & Profile Review</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Full-Stack Career Roadmap</li>
+                    <li><i class="fa-solid fa-circle-check"></i> 1-on-1 Mentor Consultation</li>
+                </ul>
+
+                <button class="btn btn-secondary w-full" onclick="alert('Book a session option coming soon!')">
+                    Get Free Guidance
+                </button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer-copyright">
+        <div class="container footer-content">
+            <p>&copy; 2026 WorkLink. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="../pages/privacy.html">Privacy Policy</a>
+                <a href="../pages/terms.html">Terms of Service</a>
+                <a href="../pages/contact.html">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

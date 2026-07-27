@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - Job Portal</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Linking Auth Dedicated CSS -->
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+
+    <div class="auth-page">
+        <div class="auth-brand-panel">
+            <div class="auth-brand-content">
+                <h1>Join <span class="accent-text">WorkLink</span> Today</h1>
+                <p>Create a free account and get discovered by top companies hiring right now.</p>
+            </div>
+        </div>
+
+        <div class="auth-wrapper">
+        <div class="auth-container">
+            <!-- Logo Section -->
+            <div class="auth-logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit;" display="flex;" align-items:center; gap: 8px;">
+                    <i class="fa-solid fa-magnifying-glass-briefcase"></i>
+                    <span>Work<span class="accent-text">Link</span></span>
+                </a>
+            </div>
+
+            <h2>Create Account</h2>
+            <p class="subtitle">Join thousands of job seekers and recruiters</p>
+
+            <!-- Register Form -->
+            <form class="auth-form">
+                <div class="user-type-selector">
+                    <label class="radio-card">
+                        <input type="radio" name="userRole" value="candidate" checked>
+                        <span class="radio-label">
+                            <i class="fa-solid fa-user-gradient"></i> Candidate
+                        </span>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="userRole" value="employer">
+                        <span class="radio-label">
+                            <i class="fa-solid fa-building-user"></i> Employer
+                        </span>
+                    </label>
+                </div>
+
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <div class="input-field">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <div class="input-field">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" placeholder="name@example.com" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="input-field">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Create strong password" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-secondary w-full">Register Now</button>
+            </form>
+
+            <!-- Switch to Login Link -->
+            <div class="auth-footer">
+                <p>Already have an account? <a href="../auth/login.html">Sign In here</a></p>
+            </div>
+        </div>
+    </div>
+    </div>
+
+</body>
+</html>
